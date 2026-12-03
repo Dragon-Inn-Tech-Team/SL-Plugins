@@ -102,5 +102,12 @@ namespace CustomCommands.Features.CustomEvents.Events
 		{
 			return !Player.GetAll().Any(p => p.IsHuman);
 		}
+
+		public override RoundSummary.LeadingTeam GetLeadingTeam()
+		{
+			if (CheckEndConditions())
+				return RoundSummary.LeadingTeam.Anomalies;
+			else return RoundSummary.LeadingTeam.FacilityForces;
+		}
 	}
 }

@@ -90,6 +90,7 @@ namespace CustomCommands.Features.CustomEvents.Events
 		}
 
 		public override bool CheckEndConditions() => Player.GetAll().Count(p => p.Role == RoleTypeId.ClassD) < 2;
+		public override RoundSummary.LeadingTeam GetLeadingTeam() => RoundSummary.LeadingTeam.ChaosInsurgency;
 
 		public override void OnPlayerScp1509Resurrecting(PlayerScp1509ResurrectingEventArgs ev)
 		{

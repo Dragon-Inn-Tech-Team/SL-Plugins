@@ -36,8 +36,6 @@ namespace RedRightHand
 {
 	public static class Extensions
 	{
-		public static bool RoundInProgress() => Round.IsRoundStarted && !Round.IsRoundEnded;
-
 		public static bool CanRun(this ICommandSender sender, ICustomCommand cmd, ArraySegment<string> args, out string Response, out List<Player> Players, out PlayerCommandSender PlrCmdSender)
 		{
 			Players = [];
@@ -201,6 +199,11 @@ namespace RedRightHand
 		{
 			var propinfo = obj.GetType().GetProperty(propName, flags);
 			propinfo.SetValue(obj, propValue);
+		}
+
+		public static T GetPrivateField<T>(this object obj, string propName, BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
+		{
+			return (T)obj.GetType().GetField(propName, flags).GetValue(obj);
 		}
 
 		public static string GetDamageSource(this AttackerDamageHandler aDH)

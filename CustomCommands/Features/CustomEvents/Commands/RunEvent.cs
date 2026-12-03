@@ -1,4 +1,5 @@
 ﻿using CommandSystem;
+using LabApi.Features.Wrappers;
 using RedRightHand;
 using RedRightHand.Commands;
 using System;
@@ -30,8 +31,18 @@ namespace CustomCommands.Features.CustomEvents.Commands
 
 			if (EventManager.QueueEvent(eventType))
 			{
-				response = $"{eventType} has been queued for the next round";
-				return true;
+				if (eventType == "none")
+				{
+					response = "The queued event has been cancelled";
+					Server.SendBroadcast($"The event queued for next round has been cancelled", 5);
+					return false;
+				}
+				else
+				{
+					response = $"{eventType} has been queued";
+					Server.SendBroadcast($"The {eventType} event has been queued for the next round", 5);
+					return true;
+				}
 			}
 
 			response = $"No event found for {eventType} ";

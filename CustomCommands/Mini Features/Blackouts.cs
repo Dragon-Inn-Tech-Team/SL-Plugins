@@ -31,7 +31,7 @@ namespace CustomCommands.Features.Blackouts
 		public static bool Paused = false, TriggeredThisRound = false;
 		public IEnumerator<float> CheckForLights()
 		{
-			if (!Paused && Round.IsRoundStarted && !Round.IsRoundEnded && Round.Duration.TotalSeconds > DelayThisRound && !TriggeredThisRound)
+			if (!Paused && Round.IsRoundInProgress && Round.Duration.TotalSeconds > DelayThisRound && !TriggeredThisRound)
 			{
 				Logger.Warn($"Running Blackout");
 				TriggeredThisRound = true;
@@ -53,7 +53,7 @@ namespace CustomCommands.Features.Blackouts
 
 				yield return Timing.WaitForSeconds(18f);
 
-				if (!Round.IsRoundStarted || Round.IsRoundEnded)
+				if (!Round.IsRoundInProgress)
 					yield break;
 
 				foreach (RoomLightController instance in RoomLightController.Instances)
@@ -69,7 +69,7 @@ namespace CustomCommands.Features.Blackouts
 
 				yield return Timing.WaitForSeconds(CustomCommandsPlugin.Config.BlackoutDuration);
 
-				if (!Round.IsRoundStarted || Round.IsRoundEnded)
+				if (!Round.IsRoundInProgress)
 					yield break;
 
 				Announcer.Message(new CassieTtsPayload("Power system repair complete . System back online"));

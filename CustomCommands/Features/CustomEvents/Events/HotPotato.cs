@@ -57,7 +57,7 @@ namespace CustomCommands.Features.CustomEvents.Events
 
 		public void PassPotatoToRandom()
 		{
-			if (!Round.IsRoundInProgress || Round.IsRoundEnded)
+			if (!Round.IsRoundInProgress)
 				return;
 
 			KeyValuePair<bool, Player> SelectedPlayer = new KeyValuePair<bool, Player>(false, null);
@@ -149,6 +149,17 @@ namespace CustomCommands.Features.CustomEvents.Events
 		}
 
 		public override bool CheckEndConditions() => Player.GetAll().Count(p => p.Role == RoleTypeId.ClassD) < 2;
+		public override RoundSummary.LeadingTeam GetLeadingTeam() => RoundSummary.LeadingTeam.ChaosInsurgency;
+
+		public override void OnPlayerDroppingItem(PlayerDroppingItemEventArgs ev)
+		{
+			ev.IsAllowed = false;
+		}
+
+		public override void OnPlayerThrowingItem(PlayerThrowingItemEventArgs ev)
+		{
+			ev.IsAllowed = false;
+		}
 
 		public override void OnPlayerChangingItem(PlayerChangingItemEventArgs ev)
 		{

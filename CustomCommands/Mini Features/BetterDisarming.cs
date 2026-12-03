@@ -38,7 +38,7 @@ namespace CustomCommands.Features.Disarming
 
 				if (isVicClassD && isAtkrFacGuard && hasVicDisarmed && hasExclusionItems)
 				{
-					fDH.UpdatePrivateProperty("Damage", fDH.Damage / 2);
+					fDH.Damage /= 2;
 				}
 			}
 		}

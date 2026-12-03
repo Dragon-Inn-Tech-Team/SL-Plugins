@@ -121,6 +121,11 @@ namespace CustomCommands.Features.CustomEvents.Events
 			return ChaosKills > 74 || NTFKills > 74;
 		}
 
+		public override RoundSummary.LeadingTeam GetLeadingTeam()
+		{
+			return ChaosKills > NTFKills ? RoundSummary.LeadingTeam.ChaosInsurgency : ChaosKills == NTFKills ? RoundSummary.LeadingTeam.Draw : RoundSummary.LeadingTeam.FacilityForces;
+		}
+
 
 		public override void UpdateKillfeed()
 		{

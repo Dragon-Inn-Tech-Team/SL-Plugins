@@ -69,7 +69,7 @@ namespace StatTracker
 		}
 		public override void OnPlayerJoined(PlayerJoinedEventArgs ev)
 		{
-			if (Extensions.RoundInProgress())
+			if (Round.IsRoundInProgress)
 			{
 				if (StatData.ContainsKey(ev.Player.UserId))
 					StatData[ev.Player.UserId].Jointime = DateTime.UtcNow;
@@ -81,7 +81,7 @@ namespace StatTracker
 		{
 			try
 			{
-				if (Extensions.RoundInProgress())
+				if (Round.IsRoundInProgress)
 				{
 					if (StatData.ContainsKey(ev.Player.UserId))
 					{

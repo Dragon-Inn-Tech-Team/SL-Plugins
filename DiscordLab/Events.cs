@@ -99,7 +99,7 @@ namespace DiscordLab
 			try
 			{
 
-				if (!args.IsAllowed || args.Player == null || !Extensions.RoundInProgress())
+				if (!args.IsAllowed || args.Player == null || !Round.IsRoundInProgress)
 					return;
 				var uDH = args.DamageHandler as UniversalDamageHandler;
 
@@ -138,7 +138,7 @@ namespace DiscordLab
 		}
 		public override void OnPlayerHurting(PlayerHurtingEventArgs args)
 		{
-			if (!args.IsAllowed || args.Player == null || args.Player == null || !Extensions.RoundInProgress() || !args.IsAllowed)
+			if (!args.IsAllowed || args.Player == null || args.Player == null || !Round.IsRoundInProgress || !args.IsAllowed)
 				return;
 
 			if (args.DamageHandler is AttackerDamageHandler aDH)
@@ -185,7 +185,7 @@ namespace DiscordLab
 		}
 		public override void OnPlayerSpawned(PlayerSpawnedEventArgs args)
 		{
-			if (args.Role.RoleTypeId == RoleTypeId.None || args.Role.RoleTypeId == RoleTypeId.Spectator || args.Role.RoleTypeId == RoleTypeId.Overwatch || !Extensions.RoundInProgress())
+			if (args.Role.RoleTypeId == RoleTypeId.None || args.Role.RoleTypeId == RoleTypeId.Spectator || args.Role.RoleTypeId == RoleTypeId.Overwatch || !Round.IsRoundInProgress)
 				return;
 			BotLink.Instance.SendMessage(new Msg($"{args.Player.ToLogString()} spawned as {args.Role.RoleTypeId}"));
 		}

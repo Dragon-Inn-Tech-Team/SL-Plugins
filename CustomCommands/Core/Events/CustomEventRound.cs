@@ -7,6 +7,7 @@ using LabApi.Features.Wrappers;
 using MapGeneration;
 using System;
 using System.Linq;
+using static RoundSummary;
 
 namespace CustomCommands.Core.Event
 {
@@ -34,6 +35,11 @@ namespace CustomCommands.Core.Event
 		public virtual bool CheckEndConditions()
 		{
 			return true;
+		}
+
+		public virtual LeadingTeam GetLeadingTeam()
+		{
+			return LeadingTeam.ChaosInsurgency;
 		}
 
 		public override void OnServerWaveTeamSelecting(WaveTeamSelectingEventArgs ev)
@@ -72,6 +78,11 @@ namespace CustomCommands.Core.Event
 		{
 			if (ev.Pickup.Category == ItemCategory.Firearm || ev.Pickup.Category == ItemCategory.Grenade || ev.Pickup.Category == ItemCategory.SCPItem || ev.Pickup.Category == ItemCategory.SpecialWeapon || ev.Pickup.Category == ItemCategory.Keycard || ev.Pickup.Category == ItemCategory.Medical)
 				ev.IsAllowed = false;
+		}
+
+		public override void OnServerRoundEnding(RoundEndingEventArgs ev)
+		{
+			ev.LeadingTeam = GetLeadingTeam();
 		}
 
 		public override void OnServerRoundEndingConditionsCheck(RoundEndingConditionsCheckEventArgs ev)

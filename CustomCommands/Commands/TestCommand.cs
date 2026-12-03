@@ -1,4 +1,6 @@
 ﻿using CommandSystem;
+using CustomCommands.Features.CustomEvents.Events;
+using LabApi.Features.Wrappers;
 using RedRightHand;
 using RedRightHand.Commands;
 using System;
@@ -20,7 +22,7 @@ namespace CustomCommands.Commands
 
 		public PlayerPermissions? Permission => null;
 
-		public string PermissionString => "test";
+		public string PermissionString => "cuscom.test";
 
 		public bool RequirePlayerSender => true;
 
@@ -32,6 +34,8 @@ namespace CustomCommands.Commands
 				return false;
 
 			int index = 0;
+
+			LabApi.Features.Wrappers.Player.Get(pSender.ReferenceHub).GetDataStore<Murder.MurderDataStore>().Role = "innocent";
 
 			response = $"Never gonna give you up,\nNever gonna let you down.\nNever gonna run around,\nAnd desert you.\nNever gonna make you cry,\nNever gonna say goodbye.\nNever gonna tell a lie,\nAnd hurt you.";
 			return true;

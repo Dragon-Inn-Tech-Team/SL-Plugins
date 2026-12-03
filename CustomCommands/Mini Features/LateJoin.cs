@@ -18,7 +18,7 @@ namespace CustomCommands.Features.LateJoin
 			if (LateJoinPaused)
 				return;
 
-			if (Extensions.RoundInProgress() && Round.Duration.TotalSeconds < CustomCommandsPlugin.Config.LateJoinTime)
+			if (Round.IsRoundInProgress && Round.Duration.TotalSeconds < CustomCommandsPlugin.Config.LateJoinTime)
 				HumanSpawner.SpawnLate(ev.Player.ReferenceHub);
 		}
 	}

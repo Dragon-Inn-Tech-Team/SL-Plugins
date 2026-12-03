@@ -42,7 +42,7 @@ namespace FriendlyFireDetector
 
 		public override void OnPlayerHurting(PlayerHurtingEventArgs ev)
 		{
-			if (FFDPlugin.Paused || !Extensions.RoundInProgress() || !IsValidPlayer(ev.Player) || !IsValidPlayer(ev.Attacker) || ev.Player.UserId == ev.Attacker.UserId
+			if (FFDPlugin.Paused || !Round.IsRoundInProgress || !IsValidPlayer(ev.Player) || !IsValidPlayer(ev.Attacker) || ev.Player.UserId == ev.Attacker.UserId
 				|| !(ev.DamageHandler is AttackerDamageHandler aDH))
 				return;
 
